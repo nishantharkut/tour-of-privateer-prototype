@@ -10,20 +10,24 @@ An unofficial OpenSSF LFX prototype with twelve lessons in two tracks. A Go tool
 ## What happens when a learner clears the owner
 
 ```mermaid
-sequenceDiagram
-    participant L as Lesson Markdown
-    participant T as tourcheck
-    participant P as pvtr and sample plugin
-    participant R as Run record
-    L->>T: Command, expected exit 1, expected output
-    T->>P: Run with the owner field empty
-    P-->>T: Exit 1 and "owner is empty" in the output
-    Note over T,P: The assessment failed on purpose.
-    alt Exit code and both output checks match
-        T->>R: Record a passing lesson check
-    else Exit code or expected output differs
-        T->>R: Record a failed check and its mismatch
+flowchart TD
+    subgraph run["1. Execute the lesson"]
+        direction LR
+        lesson["Lesson Markdown<br/>Clear the owner"] --> checker["tourcheck"] --> pvtr["pvtr runs the plugin"]
     end
+
+    subgraph compare["2. Check the recorded result"]
+        direction LR
+        exitcode["Exit code: 1"] ~~~ output["Output: owner is empty<br/>1 Passed, 0 Warnings, 1 Failed"]
+    end
+
+    subgraph result["3. Save the lesson verdict"]
+        direction LR
+        pass["Exit code and output match<br/>Lesson passes"] ~~~ fail["Either differs<br/>Lesson fails"]
+    end
+
+    run --> compare
+    compare --> result
 ```
 
 In [Make your check fail](tour/02-build-plugins/06-make-it-fail.md), a filled-in owner passes both requirements. An empty owner must fail `TOUR-01.01` and leave the other requirement passing. The checker requires the error message and the summary `1 Passed, 0 Warnings, 1 Failed`. The site builds from the original Markdown plus the [saved recording](results/local-run.json), so the reader can replay both outcomes. That recording covers 14 passing command blocks and 24 passing output assertions across the twelve lessons.
