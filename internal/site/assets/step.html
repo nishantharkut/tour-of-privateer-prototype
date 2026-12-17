@@ -1,0 +1,42 @@
+{{$v := .Current}}{{$d := .}}<!doctype html>
+<html lang="en">
+<head>
+<title>{{$v.Page.Title}} | Tour of Privateer (unofficial prototype)</title>
+{{template "head" .}}
+</head>
+<body data-page="{{$v.File}}">
+{{template "top" .}}
+<div class="shell">
+<aside aria-label="Lessons">{{template "lessons" .}}</aside>
+<main>
+  <p class="crumbs">{{$v.Topic}} <span>/</span> Lesson {{$v.Index}} of {{.Total}}</p>
+  <div class="head"><h1>{{$v.Page.Title}}</h1><a href="{{source $v}}">Edit on GitHub</a></div>
+  {{if eq $v.State "failed"}}<p class="notice" role="status">This page failed its last check on {{.Checked}}. Compare the output before you follow it. <a href="{{stale $v}}">Report it</a></p>{{end}}
+  {{range items $v}}{{if .Example}}{{$e := .Example}}
+  <div class="example{{if $e.Wide}} wide{{else if $e.Files}} two{{end}}{{if $e.Alt}} switch{{end}}">
+    {{if $e.Files}}<div class="file">
+      <div class="bar"><div class="tabs">{{range $n, $f := $e.Files}}<button type="button"{{if not $n}} class="on"{{end}}>{{$f.Name}}</button>{{end}}</div><span><button type="button" class="wrap" hidden>Wrap</button><button type="button" class="copy" hidden>Copy</button></span></div>
+      {{range $n, $f := $e.Files}}<div class="code{{if $n}} more{{end}}" tabindex="0">{{range code $e $f}}<div{{if .Changed}} class="changed"{{end}}>{{.HTML}}{{if .Changed}}<span class="value" data-other="{{.New}}">{{.Old}}</span><button type="button" class="edit" hidden>{{if eq .New "\"\""}}Clear{{else}}Change{{end}}</button>{{else if not .HTML}}&nbsp;{{end}}</div>{{end}}</div>{{end}}
+    </div>{{end}}
+    {{if $e.Shown}}    <div class="term">
+      <div class="bar"><b>Terminal</b><span><button type="button" class="wrap" hidden>Wrap</button><button type="button" class="copy" hidden>Copy</button>{{if $e.Recorded}}<button type="button" class="run" hidden>Run</button>{{end}}</span></div>
+      <pre class="shown">{{$e.Shown}}</pre>
+      <pre class="out" aria-live="polite">{{template "recorded" $e}}</pre>
+      {{template "broken" $e}}
+      {{with $e.Alt}}<pre class="out other">{{template "recorded" .}}</pre>{{template "broken" .}}{{end}}
+    </div>{{else}}{{template "broken" $e}}{{end}}
+  </div>
+  {{if $e.Recorded}}<p class="note">Recorded{{with $d.Version}} with pvtr {{.}}{{end}} on {{$d.Checked}}. Timestamps and shutdown messages are left out.</p>{{else}}<p class="note"></p>{{end}}
+  {{if $e.Alt}}<div class="task"><div><p class="todo">{{$e.Task}}</p><p class="finished">{{$e.Done}}</p></div><img src="img/privateer-mascot.png" alt=""></div>{{end}}
+  {{else if .Code}}<pre class="loose">{{.Code}}</pre>
+  {{else if .Task}}<div class="task"><p>{{.Prose}}</p></div>
+  {{else}}<p>{{.Prose}}</p>{{end}}{{end}}
+  <nav class="turn" aria-label="Previous and next lesson">
+    {{with $v.Prev}}<a rel="prev" href="{{.File}}">Back: {{.Page.Title}}</a>{{else}}<a rel="prev" href="index.html">Back to the start</a>{{end}}
+    {{with $v.Next}}<a rel="next" class="button" href="{{.File}}">Next: {{.Page.Title}}</a>{{else}}<a rel="next" class="button" href="index.html">Finish the tour</a>{{end}}
+  </nav>
+</main>
+</div>
+<script src="tour.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+{
+  "started": "2026-12-17T11:17:50.275093324Z",
+  "results": [
+    {
+      "path": "tour/01-run-plugins/01-install-privateer.md",
+      "line": 5,
+      "ok": true,
+      "seconds": 2.274182222,
+      "output": "Downloaded pvtr_Linux_x86_64.tar.gz\nVerifying against checksums.txt\nChecksum verified.\nInstalled /home/you/.privateer/bin/pvtr\nTo use pvtr, add /home/you/.privateer/bin to your PATH:\n  export PATH='/home/you/.privateer/bin':\"$PATH\"\nFor tab completion, re-run with -c, or see: pvtr completion --help\npvtr installation complete.\n0.26.0",
+      "checks": [
+        {
+          "text": "Checksum verified",
+          "ok": true
+        },
+        {
+          "text": "re: (?m)^[0-9]+\\.[0-9]+\\.[0-9]+",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "tour/01-run-plugins/02-install-scanner.md",
+      "line": 5,
+      "ok": true,
+      "seconds": 25.169177585,
+      "output": "Resolving openssf/github-repo on grc.store (https://hub.grc.store)...\nPulling openssf/github-repo:0.34.0 from oci.grc.store...\nSuccessfully installed openssf/github-repo:0.34.0 (signed by keyless:https://token.actions.githubusercontent.com#https://github.com/ossf/pvtr-github-repo-scanner/.github/workflows/publish-plugin.yaml)\nWarning: openssf/osps-baseline@v2026.08.28: catalog not found on grc.store: openssf/osps-baseline has no version \"v2026.08.28\" (latest is v2026.08.26); skipping (the plugin must carry its own copy)\nWarning: openssf/osps-baseline-2025-10@2025.10: catalog not found on grc.store: openssf/osps-baseline-2025-10; skipping (the plugin must carry its own copy)\nWarning: openssf/osps-baseline-2026-02@2026.02: catalog not found on grc.store: openssf/osps-baseline-2026-02; skipping (the plugin must carry its own copy)\nWarning: openssf/osps-baseline-2026-08@v2026.08.28: catalog not found on grc.store: openssf/osps-baseline-2026-08; skipping (the plugin must carry its own copy)\n| Plugin                | Version   | Installed  | In Current Config  |\n| openssf/github-repo   | 0.34.0    | true       | false              |",
+      "checks": [
+        {
+          "text": "Successfully installed openssf/github-repo:",
+          "ok": true
+        },
+        {
+          "text": "re: github-repo:(0\\.(3[4-9]|[4-9][0-9]|[1-9][0-9]{2,})\\.[0-9]+|0\\.33\\.([3-9]|[1-9][0-9]+)|[1-9][0-9]*\\.[0-9]+\\.[0-9]+)\\b",
+          "ok": true
+        },
+        {
+          "text": "re: openssf/github-repo\\s*\\|[^|]+\\|\\s*true\\s*\\|",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "tour/01-run-plugins/03-write-config.md",
+      "line": 5,
+      "ok": true,
+      "seconds": 0.009374313,
+      "output": "  my-repo:\n      owner: \"nishantharkut\"\n      repo: \"tour-of-privateer-prototype\"",
+      "checks": [
+        {
+          "text": "re: owner: \"\\S+\"",
+          "ok": true
+        },
+        {
+          "text": "re: repo: \"\\S+\"",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "tour/01-run-plugins/04-run-scan.md",
+      "line": 5,
+      "ok": true,
+      "seconds": 2.373352721,
+      "output": "2026-12-17T16:48:19.474+0530 [ERROR] OSPS-AC-03.01: Default branch has no branch protection rules or rulesets; pushes are unrestricted\n2026-12-17T16:48:19.474+0530 [ERROR] OSPS-AC-03.02: Default branch has no branch protection rules or rulesets; deletions are not prevented\n2026-12-17T16:48:19.884+0530 [ERROR] OSPS-DO-01.01: User guide was NOT specified in Security Insights data\n2026-12-17T16:48:19.884+0530 [ERROR] OSPS-DO-02.01: Security Insights does not accept reports, no SECURITY.md file was found, and GitHub private vulnerability reporting is disabled\n2026-12-17T16:48:19.884+0530 [ERROR] OSPS-GV-03.01: Contribution guide not found in Security Insights data or via GitHub API\n2026-12-17T16:48:20.081+0530 [ERROR] OSPS-VM-02.01: No security contact found in Security Insights data, a SECURITY.md file, or GitHub private vulnerability reporting\n2026-12-17T16:48:20.081+0530 [ERROR] \u003e my-repo_osps-baseline: 9 Passed, 27 Warnings, 5 Failed, 41 Possible",
+      "checks": [
+        {
+          "text": "re: my-repo_osps-baseline: [0-9]+ Passed, [0-9]+ Warnings, [0-9]+ Failed, ([0-9]+ Not Applicable, )?[0-9]+ Possible",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "tour/01-run-plugins/05-read-results.md",
+      "line": 5,
+      "ok": true,
+      "seconds": 0.00979175,
+      "output": "my-repo.log\nmy-repo.yaml\n        Use MFA for Sensitive Actions\n      result: Passed\n      message: This control is enforced by GitHub for all projects\n      control:\n        reference-id: osps-baseline\n        entry-id: OSPS-AC-01\n      assessment-logs:\n      - requirement:\n          reference-id: osps-baseline",
+      "checks": [
+        {
+          "text": "my-repo.log",
+          "ok": true
+        },
+        {
+          "text": "my-repo.yaml",
+          "ok": true
+        },
+        {
+          "text": "entry-id: OSPS-AC-01",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "tour/01-run-plugins/06-change-applicability.md",
+      "line": 20,
+      "ok": true,
+      "seconds": 2.322144514,
+      "output": "2026-12-17T16:48:21.790+0530 [ERROR] OSPS-AC-03.01: Default branch has no branch protection rules or rulesets; pushes are unrestricted\n2026-12-17T16:48:21.790+0530 [ERROR] OSPS-AC-03.02: Default branch has no branch protection rules or rulesets; deletions are not prevented\n2026-12-17T16:48:22.236+0530 [ERROR] OSPS-DO-01.01: User guide was NOT specified in Security Insights data\n2026-12-17T16:48:22.236+0530 [ERROR] OSPS-DO-02.01: Security Insights does not accept reports, no SECURITY.md file was found, and GitHub private vulnerability reporting is disabled\n2026-12-17T16:48:22.236+0530 [ERROR] OSPS-GV-03.01: Contribution guide not found in Security Insights data or via GitHub API\n2026-12-17T16:48:22.413+0530 [ERROR] OSPS-VM-02.01: No security contact found in Security Insights data, a SECURITY.md file, or GitHub private vulnerability reporting\n2026-12-17T16:48:22.413+0530 [ERROR] \u003e my-repo_osps-baseline: 9 Passed, 27 Warnings, 5 Failed, 41 Possible",
+      "checks": [
+        {
+          "text": "re: my-repo_osps-baseline: [0-9]+ Passed, [0-9]+ Warnings, [0-9]+ Failed, ([0-9]+ Not Applicable, )?[0-9]+ Possible",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "tour/01-run-plugins/06-change-applicability.md",
+      "line": 48,
+      "ok": true,
+      "seconds": 2.734971802,
+      "output": "2026-12-17T16:48:24.224+0530 [ERROR] OSPS-AC-03.01: Default branch has no branch protection rules or rulesets; pushes are unrestricted\n2026-12-17T16:48:24.224+0530 [ERROR] OSPS-AC-03.02: Default branch has no branch protection rules or rulesets; deletions are not prevented\n2026-12-17T16:48:24.614+0530 [ERROR] OSPS-DO-01.01: User guide was NOT specified in Security Insights data\n2026-12-17T16:48:24.614+0530 [ERROR] OSPS-DO-02.01: Security Insights does not accept reports, no SECURITY.md file was found, and GitHub private vulnerability reporting is disabled\n2026-12-17T16:48:24.614+0530 [ERROR] OSPS-DO-06.01: Dependency management policy was NOT specified in Security Insights data\n2026-12-17T16:48:24.965+0530 [ERROR] OSPS-DO-07.01: Build-from-source instructions were NOT found (checked for a Makefile, build docs, and build sections in the README or CONTRIBUTING guide)\n2026-12-17T16:48:24.965+0530 [ERROR] OSPS-GV-01.02: Roles and responsibilities were NOT specified in Security Insights data or via governance/maintainers documentation on GitHub\n2026-12-17T16:48:24.965+0530 [ERROR] OSPS-GV-03.01: Contribution guide not found in Security Insights data or via GitHub API\n2026-12-17T16:48:25.149+0530 [ERROR] OSPS-QA-06.01: No status checks were run\n2026-12-17T16:48:25.149+0530 [ERROR] OSPS-VM-02.01: No security contact found in Security Insights data, a SECURITY.md file, or GitHub private vulnerability reporting\n2026-12-17T16:48:25.149+0530 [ERROR] \u003e my-repo_osps-baseline: 12 Passed, 20 Warnings, 9 Failed, 41 Possible",
+      "checks": [
+        {
+          "text": "re: my-repo_osps-baseline: [0-9]+ Passed, [0-9]+ Warnings, [0-9]+ Failed, ([0-9]+ Not Applicable, )?[0-9]+ Possible",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "tour/02-build-plugins/01-write-catalog.md",
+      "line": 5,
+      "ok": true,
+      "seconds": 0.009118201,
+      "output": "  type: ControlCatalog\n      - id: TOUR-01.01\n      - id: TOUR-02.01",
+      "checks": [
+        {
+          "text": "type: ControlCatalog",
+          "ok": true
+        },
+        {
+          "text": "id: TOUR-01.01",
+          "ok": true
+        },
+        {
+          "text": "id: TOUR-02.01",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "tour/02-build-plugins/02-generate-scaffold.md",
+      "line": 5,
+      "ok": true,
+      "seconds": 33.00765031,
+      "output": "Enumerating objects: 392, done.\nCounting objects: 100% (157/157), done.\nCompressing objects: 100% (133/133), done.\nTotal 392 (delta 104), reused 32 (delta 23), pack-reused 235 (from 2)\ncatalog_tour_sample_1_0_0.yaml",
+      "checks": [
+        {
+          "text": "catalog_tour_sample_1_0_0.yaml",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "tour/02-build-plugins/03-write-assessment.md",
+      "line": 91,
+      "ok": true,
+      "seconds": 0.006912314,
+      "output": "\t\t\treusable_steps.OwnerIsSet,\n\t\t\treusable_steps.RepoIsSet,",
+      "checks": [
+        {
+          "text": "reusable_steps.OwnerIsSet",
+          "ok": true
+        },
+        {
+          "text": "reusable_steps.RepoIsSet",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "tour/02-build-plugins/04-build-plugin.md",
+      "line": 5,
+      "ok": true,
+      "seconds": 20.688528712,
+      "output": "?   \tgithub.com/my-github-org/TourPlugin\t[no test files]\n?   \tgithub.com/my-github-org/TourPlugin/data\t[no test files]\n?   \tgithub.com/my-github-org/TourPlugin/evaluation_plans\t[no test files]\nok  \tgithub.com/my-github-org/TourPlugin/evaluation_plans/reusable_steps\t0.003s",
+      "checks": [
+        {
+          "text": "re: (?m)^ok\\s+\\S+/evaluation_plans/reusable_steps\\b",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "tour/02-build-plugins/05-run-plugin.md",
+      "line": 5,
+      "ok": true,
+      "seconds": 0.280485697,
+      "output": "Installed local plugin TourPlugin\n2026-12-17T16:49:19.173+0530 [INFO]  TOUR-01.01: owner is \"octocat\"\n2026-12-17T16:49:19.173+0530 [INFO]  TOUR-02.01: repo is \"hello\"\n2026-12-17T16:49:19.173+0530 [INFO]  \u003e myservice1_tour-sample: 2 Passed, 0 Warnings, 0 Failed, 0 Not Applicable, 2 Possible\n2026-12-17T16:49:19.174+0530 [INFO]  Plugin for myservice1 completed successfully\n2026-12-17T16:49:19.174+0530 [INFO]  plugin process exited: plugin=/home/you/.privateer/bin/local/TourPlugin id=629022",
+      "checks": [
+        {
+          "text": "2 Passed, 0 Warnings, 0 Failed",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "tour/02-build-plugins/06-make-it-fail.md",
+      "line": 19,
+      "ok": true,
+      "seconds": 0.049862321,
+      "output": "2026-12-17T16:49:19.223+0530 [INFO]  TOUR-01.01: owner is \"octocat\"\n2026-12-17T16:49:19.223+0530 [INFO]  TOUR-02.01: repo is \"hello\"\n2026-12-17T16:49:19.223+0530 [INFO]  \u003e myservice1_tour-sample: 2 Passed, 0 Warnings, 0 Failed, 0 Not Applicable, 2 Possible\n2026-12-17T16:49:19.223+0530 [INFO]  Plugin for myservice1 completed successfully\n2026-12-17T16:49:19.224+0530 [INFO]  plugin process exited: plugin=/home/you/.privateer/bin/local/TourPlugin id=629050",
+      "checks": [
+        {
+          "text": "2 Passed, 0 Warnings, 0 Failed",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "tour/02-build-plugins/06-make-it-fail.md",
+      "line": 44,
+      "ok": true,
+      "seconds": 0.05198427,
+      "output": "2026-12-17T16:49:19.274+0530 [ERROR] TOUR-01.01: owner is empty\n2026-12-17T16:49:19.274+0530 [INFO]  TOUR-02.01: repo is \"hello\"\n2026-12-17T16:49:19.274+0530 [ERROR] \u003e myservice1_tour-sample: 1 Passed, 0 Warnings, 1 Failed, 0 Not Applicable, 2 Possible\n2026-12-17T16:49:19.275+0530 [WARN]  Unexpected exit from myservice1 with no error or success\n2026-12-17T16:49:19.276+0530 [INFO]  plugin process exited: plugin=/home/you/.privateer/bin/local/TourPlugin id=629076",
+      "checks": [
+        {
+          "text": "TOUR-01.01: owner is empty",
+          "ok": true
+        },
+        {
+          "text": "1 Passed, 0 Warnings, 1 Failed",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

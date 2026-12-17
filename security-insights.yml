@@ -1,0 +1,50 @@
+header:
+  schema-version: 2.2.0
+  last-updated: '2026-12-17'
+  last-reviewed: '2026-12-17'
+  url: https://raw.githubusercontent.com/nishantharkut/tour-of-privateer-prototype/main/security-insights.yml
+
+project:
+  name: Tour of Privateer prototype
+  administrators:
+    - name: Nishant Harkut
+      email: n.charizard27@gmail.com
+      social: https://github.com/nishantharkut
+      primary: true
+  documentation:
+    quickstart-guide: https://github.com/nishantharkut/tour-of-privateer-prototype/blob/main/tour/01-run-plugins/01-install-privateer.md
+    detailed-guide: https://github.com/nishantharkut/tour-of-privateer-prototype/blob/main/README.md
+  repositories:
+    - name: tour-of-privateer-prototype
+      url: https://github.com/nishantharkut/tour-of-privateer-prototype
+      comment: The tour, the tool that checks it, and the website generator.
+  vulnerability-reporting:
+    reports-accepted: true
+    bug-bounty-available: false
+    contact:
+      name: Nishant Harkut
+      email: n.charizard27@gmail.com
+      primary: true
+    policy: https://github.com/nishantharkut/tour-of-privateer-prototype/blob/main/SECURITY.md
+
+repository:
+  url: https://github.com/nishantharkut/tour-of-privateer-prototype
+  status: active
+  accepts-change-request: true
+  accepts-automated-change-request: false
+  core-team:
+    - name: Nishant Harkut
+      email: n.charizard27@gmail.com
+      social: https://github.com/nishantharkut
+      primary: true
+  documentation:
+    contributing-guide: https://github.com/nishantharkut/tour-of-privateer-prototype/blob/main/CONTRIBUTING.md
+    dependency-management-policy: https://github.com/nishantharkut/tour-of-privateer-prototype/blob/main/CONTRIBUTING.md#dependencies
+    security-policy: https://github.com/nishantharkut/tour-of-privateer-prototype/blob/main/SECURITY.md
+  license:
+    url: https://github.com/nishantharkut/tour-of-privateer-prototype/blob/main/LICENSE
+    expression: MIT
+  security:
+    assessments:
+      self:
+        comment: No self assessment has been done.

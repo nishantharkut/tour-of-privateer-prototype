@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Tour of Privateer (unofficial prototype)</title>
+<meta name="description" content="Short lessons on running and building Privateer plugins, with real output from the current release.">
+{{template "head" .}}
+</head>
+<body>
+{{template "top" .}}
+<div class="shell">
+<aside aria-label="Lessons">{{template "lessons" .}}</aside>
+<main class="home">
+  <div>
+    <h1>Tour of Privateer</h1>
+    <p class="lead">Check a GitHub repository with Privateer, then build a plugin of your own. Each lesson has one example and its real output.</p>
+    {{with .First}}<a class="button" id="start" href="{{.File}}">Start the tour</a>{{end}}
+    <p class="note">{{if .Checked}}Last run on {{.Checked}}{{with .Version}} with pvtr {{.}}{{end}}. {{.Passed}} of {{.Total}} pages passed{{if .Failed}}, {{.Failed}} failed{{end}}{{if .Unchecked}}, {{.Unchecked}} not run{{end}}.{{else}}No recorded run yet.{{end}}</p>
+  </div>
+  <div class="perch">
+    <img src="img/privateer-mascot.png" alt="Privateer mascot" width="150">
+    {{with .Sample}}<div class="example"><div class="term">
+      <div class="bar"><b>Terminal</b><span><button type="button" class="run" hidden>Run</button></span></div>
+      <pre class="shown">{{.Shown}}</pre>
+      <pre class="out">{{template "recorded" .}}</pre>
+    </div></div>{{end}}
+  </div>
+</main>
+</div>
+<script src="tour.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+metadata:
+  id: tour-sample
+  type: ControlCatalog
+  gemara-version: 1.0.0
+  version: 1.0.0
+  author:
+    id: tour-author
+    name: Tour Author
+    type: Human
+  description: A two requirement catalog for learning to build a plugin.
+title: Tour sample catalog
+controls:
+  - id: TOUR-01
+    group: DOC
+    title: |
+      Say who owns the project
+    objective: |
+      Make sure a visitor can tell who to contact about the project.
+    state: Active
+    assessment-requirements:
+      - id: TOUR-01.01
+        applicability:
+          - maturity-1
+        state: Active
+        text: |
+          The configuration MUST name an owner for the project.
+        recommendation: |
+          Set the owner variable in the target's vars.
+  - id: TOUR-02
+    group: DOC
+    title: |
+      Name the repository
+    objective: |
+      Make sure the target points at one repository.
+    state: Active
+    assessment-requirements:
+      - id: TOUR-02.01
+        applicability:
+          - maturity-1
+        state: Active
+        text: |
+          The configuration MUST name one repository.
+        recommendation: |
+          Set the repo variable in the target's vars.
