@@ -7,20 +7,26 @@ An unofficial OpenSSF LFX prototype with twelve lessons in two tracks. A Go tool
 - [Run plugins](tour/01-run-plugins/01-install-privateer.md): install the CLI and scanner, configure a repository scan, read the results and change the maturity level.
 - [Build plugins](tour/02-build-plugins/01-write-catalog.md): write a catalog, scaffold and build a Go plugin, run it and make a check fail. The [sample plugin](examples/tour-plugin/README.md) contains the complete example.
 
-## From a lesson to a checked page
+## What happens when a learner clears the owner
 
 ```mermaid
-flowchart TD
-    lesson["Lesson Markdown<br/>Commands and expected output"] --> parser["Parse tour:run and tour:expect blocks"]
-    parser --> runner["Run each block in a shell<br/>Temporary HOME and a timeout"]
-    runner --> checks["Check the exit code and output"]
-    checks --> json["Save results and captured output"]
-    lesson --> site["Build static lesson pages"]
-    json --> site
-    site --> browser["Browser replays the recording"]
+sequenceDiagram
+    participant L as Lesson Markdown
+    participant T as tourcheck
+    participant P as pvtr and sample plugin
+    participant R as Run record
+    L->>T: Command, expected exit 1, expected output
+    T->>P: Run with the owner field empty
+    P-->>T: Exit 1 and "owner is empty" in the output
+    Note over T,P: The assessment failed on purpose.
+    alt Exit code and both output checks match
+        T->>R: Record a passing lesson check
+    else Exit code or expected output differs
+        T->>R: Record a failed check and its mismatch
+    end
 ```
 
-In [Make your check fail](tour/02-build-plugins/06-make-it-fail.md), an owner value makes both sample checks pass. Clearing the owner must produce exit code `1` **and** the message `TOUR-01.01: owner is empty`. The expected assessment failure passes the lesson only when both checks match. The [committed recording](results/local-run.json) contains 14 passing command blocks and 24 passing output assertions across the twelve lessons.
+In [Make your check fail](tour/02-build-plugins/06-make-it-fail.md), a filled-in owner passes both requirements. An empty owner must fail `TOUR-01.01` and leave the other requirement passing. The checker requires the error message and the summary `1 Passed, 0 Warnings, 1 Failed`. The site builds from the original Markdown plus the [saved recording](results/local-run.json), so the reader can replay both outcomes. That recording covers 14 passing command blocks and 24 passing output assertions across the twelve lessons.
 
 ## Check the tour
 
